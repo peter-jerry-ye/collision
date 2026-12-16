@@ -1,11 +1,14 @@
-pub enum Direction {
+///|
+#derive(Eq, Debug)
+pub(all) enum Direction {
   Left
   Right
   Up
   Down
-} derive(Eq, Show)
+}
 
-pub fn clockwise(self : Direction) -> Direction {
+///|
+pub fn Direction::clockwise(self : Direction) -> Direction {
   match self {
     Left => Up
     Up => Right
@@ -14,7 +17,8 @@ pub fn clockwise(self : Direction) -> Direction {
   }
 }
 
-pub fn counter_clockwise(self : Direction) -> Direction {
+///|
+pub fn Direction::counter_clockwise(self : Direction) -> Direction {
   match self {
     Left => Down
     Down => Right
@@ -23,37 +27,49 @@ pub fn counter_clockwise(self : Direction) -> Direction {
   }
 }
 
-pub trait Draw {
-  draw(Self) -> Unit
+///|
+pub(open) trait Draw {
+  fn draw(Self) -> Unit
 }
 
-pub struct Point {
-  x : Int
-  y : Int
-} derive(Eq, Show)
+///|
+#derive(Eq, Debug)
+pub(all) struct Point {
+  x : Int32
+  y : Int32
+}
 
-pub fn move(self : Point, direction : Direction, distance : Int) -> Point {
+///|
+pub fn Point::move(
+  self : Point,
+  direction : Direction,
+  distance : Int32,
+) -> Point {
   match direction {
-    Up => { ..self, y: self.y - distance }
-    Down => { ..self, y: self.y + distance }
-    Left => { ..self, x: self.x - distance }
-    Right => { ..self, x: self.x + distance }
+    Up => { ..self, y: self.y - distance, }
+    Down => { ..self, y: self.y + distance, }
+    Left => { ..self, x: self.x - distance, }
+    Right => { ..self, x: self.x + distance, }
   }
 }
 
-pub struct Rect {
+///|
+#derive(Eq, Debug)
+pub(all) struct Rect {
   top_left : Point
   bottom_right : Point
-} derive(Eq, Show)
+}
 
-pub fn move(self : Rect, direction : Direction, distance : Int) -> Rect {
+///|
+pub fn Rect::move(self : Rect, direction : Direction, distance : Int32) -> Rect {
   {
     top_left: self.top_left.move(direction, distance),
     bottom_right: self.bottom_right.move(direction, distance),
   }
 }
 
-pub fn draw(self : Rect) -> Unit {
+///|
+pub impl Draw for Rect with fn draw(self) {
   @wasm4.rect(
     self.top_left.x,
     self.top_left.y,
@@ -62,7 +78,8 @@ pub fn draw(self : Rect) -> Unit {
   )
 }
 
-pub fn intersect(self : Rect, other : Rect) -> Bool {
+///|
+pub fn Rect::intersect(self : Rect, other : Rect) -> Bool {
   if self.bottom_right.x < other.top_left.x ||
     self.top_left.x > other.bottom_right.x {
     return false
@@ -74,7 +91,8 @@ pub fn intersect(self : Rect, other : Rect) -> Bool {
   true
 }
 
-pub fn inside(self : Rect, other : Rect) -> Bool {
+///|
+pub fn Rect::inside(self : Rect, other : Rect) -> Bool {
   self.bottom_right.x <= other.bottom_right.x &&
   self.top_left.x >= other.top_left.x &&
   self.bottom_right.y <= other.bottom_right.y &&

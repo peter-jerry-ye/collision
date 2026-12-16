@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/wasm4",
+}
+
+// Keep the existing Point::move and Rect::move method names.
+
+warnings = "-reserved_keyword"

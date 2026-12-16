@@ -1,0 +1,29 @@
+// Generated file, DON'T EDIT IT
+package "peter-jerry-ye/collision/game"
+
+import {
+  "moonbitlang/core/debug",
+  "peter-jerry-ye/collision/lib",
+}
+
+// Values
+pub const SIZE : Int32 = 8
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Tank {
+  id : UInt32
+  team : Int32
+  direction : @lib.Direction
+  rect : @lib.Rect
+}
+pub fn Tank::new(UInt32, @lib.Point, team? : Int32, direction? : @lib.Direction) -> Self
+pub impl Eq for Tank
+pub impl @lib.Boxed for Tank
+pub impl @lib.Draw for Tank
+
+// Type aliases
+
+// Traits
