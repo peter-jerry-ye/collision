@@ -48,23 +48,27 @@ pub fn[T] QuadTree::rect(self : QuadTree[T]) -> Rect {
 const MIN_SIZE = 10
 
 ///|
+/// Inclusive integer bounds: split between pixels, not through a shared row or column.
 fn[T] split(rect : Rect) -> QuadTree[T] {
   let { top_left: lo, bottom_right: hi, } = rect
-  let x = (lo.x + hi.x) / 2
-  let y = (lo.y + hi.y) / 2
+  let x = lo.x + (hi.x - lo.x) / 2
+  let y = lo.y + (hi.y - lo.y) / 2
   Tree(
     rect,
     @list.List([]),
     Leaf({ top_left: lo, bottom_right: { x, y, }, }, @list.List([])),
     Leaf(
-      { top_left: { x, y: lo.y, }, bottom_right: { x: hi.x, y, }, },
+      { top_left: { x: x + 1, y: lo.y, }, bottom_right: { x: hi.x, y, }, },
       @list.List([]),
     ),
     Leaf(
-      { top_left: { x: lo.x, y, }, bottom_right: { x, y: hi.y, }, },
+      { top_left: { x: lo.x, y: y + 1, }, bottom_right: { x, y: hi.y, }, },
       @list.List([]),
     ),
-    Leaf({ top_left: { x, y, }, bottom_right: hi, }, @list.List([])),
+    Leaf(
+      { top_left: { x: x + 1, y: y + 1, }, bottom_right: hi, },
+      @list.List([]),
+    ),
   )
 }
 
@@ -78,7 +82,9 @@ pub fn[T : Boxed] QuadTree::insert(
   fn add(node : QuadTree[T]) -> QuadTree[T] {
     match node {
       Leaf(r, objects) =>
-        if objects.is_empty() || r.bottom_right.x - r.top_left.x <= MIN_SIZE {
+        if objects.is_empty() ||
+          r.bottom_right.x - r.top_left.x <= MIN_SIZE ||
+          r.bottom_right.y - r.top_left.y <= MIN_SIZE {
           Leaf(r, objects.prepend(object))
         } else {
           objects.fold(init=add(split(r)), QuadTree::insert)
