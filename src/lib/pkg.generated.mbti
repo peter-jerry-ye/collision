@@ -1,0 +1,64 @@
+// Generated file, DON'T EDIT IT
+package "peter-jerry-ye/collision/lib"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Direction {
+  Left
+  Right
+  Up
+  Down
+}
+pub fn Direction::clockwise(Self) -> Self
+pub fn Direction::counter_clockwise(Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Point {
+  x : Int32
+  y : Int32
+}
+pub fn Point::move(Self, Direction, Int32) -> Self
+
+#derive(@debug.Debug)
+pub(all) enum QuadTree[T] {
+  Leaf(Rect, @list.List[T])
+  Tree(Rect, @list.List[T], QuadTree[T], QuadTree[T], QuadTree[T], QuadTree[T])
+}
+pub fn[T : Boxed + Eq] QuadTree::ahead(Self[T], Direction, Int32, T) -> Iter[(T, Int32)]
+pub fn[T : Boxed + Eq] QuadTree::delete(Self[T], T) -> Self[T]
+pub fn[T : Boxed] QuadTree::insert(Self[T], T) -> Self[T]
+pub fn[T] QuadTree::new(Rect) -> Self[T]
+pub fn[T] QuadTree::rect(Self[T]) -> Rect
+pub fn[T : Boxed] QuadTree::search(Self[T], Rect) -> @list.List[T]
+pub impl[T : Draw] Draw for QuadTree[T]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Rect {
+  top_left : Point
+  bottom_right : Point
+}
+pub fn Rect::inside(Self, Self) -> Bool
+pub fn Rect::intersect(Self, Self) -> Bool
+pub fn Rect::move(Self, Direction, Int32) -> Self
+pub impl Boxed for Rect
+pub impl Draw for Rect
+
+// Type aliases
+
+// Traits
+pub(open) trait Boxed {
+  fn rect(Self) -> Rect
+}
+
+pub(open) trait Draw {
+  fn draw(Self) -> Unit
+}

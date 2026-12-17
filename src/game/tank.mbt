@@ -1,42 +1,52 @@
-pub struct Tank {
-  id : UInt
-  team : Int
+///|
+#derive(Debug)
+pub(all) struct Tank {
+  id : UInt32
+  team : Int32
   direction : @lib.Direction
   rect : @lib.Rect
-} derive(Show)
+}
 
-pub fn op_equal(self : Tank, other : Tank) -> Bool {
+///|
+pub impl Eq for Tank with fn equal(self, other) {
   self.id == other.id
 }
 
+///|
 pub const SIZE = 8
 
+///|
 pub fn Tank::new(
-  id : UInt,
+  id : UInt32,
   pos : @lib.Point,
-  ~team : Int = 0,
-  ~direction : @lib.Direction = Up
+  team~ : Int32 = 0,
+  direction~ : @lib.Direction = Up,
 ) -> Tank {
   {
     id,
     team,
     direction,
-    rect: { top_left: pos, bottom_right: { x: pos.x + SIZE, y: pos.y + SIZE } },
+    rect: {
+      top_left: pos,
+      bottom_right: { x: pos.x + SIZE, y: pos.y + SIZE, },
+    },
   }
 }
 
-pub fn rect(self : Tank) -> @lib.Rect {
+///|
+pub impl @lib.Boxed for Tank with fn rect(self) {
   self.rect
 }
 
-pub fn draw(self : Tank) -> Unit {
-  @wasm4.set_draw_colors(index=1, 1)
-  @wasm4.set_draw_colors(index=2, 3)
-  self.rect.draw()
-  @wasm4.set_draw_colors(index=1, 2)
-  @wasm4.set_draw_colors(index=2, 0)
+///|
+pub impl @lib.Draw for Tank with fn draw(self) {
+  @wasm4.set_draw_colors(1)
+  @wasm4.set_draw_colors(3, index=2)
+  @lib.Draw::draw(self.rect)
+  @wasm4.set_draw_colors(2)
+  @wasm4.set_draw_colors(0, index=2)
   @wasm4.text(
-    "\{self.team}",
+    self.team.to_string(),
     self.rect.top_left.x + 1,
     self.rect.top_left.y + 1,
   )

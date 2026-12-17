@@ -1,0 +1,16 @@
+import {
+  "peter-jerry-ye/collision/lib",
+  "peter-jerry-ye/collision/game",
+  "moonbitlang/core/random",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: {
+    "wasm": {
+      "import-memory": { "module": "env", "name": "memory" },
+      "heap-start-address": 6560,
+    },
+  },
+)
