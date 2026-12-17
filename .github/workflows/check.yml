@@ -1,0 +1,39 @@
+name: Check WASM-4 cartridge
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check both targets
+        run: |
+          moon version --all
+          moon update
+          moon fmt --check
+          moon check --target wasm,wasm-gc --deny-warn
+          git diff --exit-code -- src
+      - name: Run headless simulation and library tests
+        run: moon test --target wasm-gc --deny-warn
+      - name: Test the library on plain Wasm
+        run: moon test src/lib --target wasm --deny-warn
+      - name: Build the WASM-4 cartridge using the default target
+        run: |
+          moon build --release --deny-warn
+          test -s _build/wasm/release/build/main/main.wasm

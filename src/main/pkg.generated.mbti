@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "peter-jerry-ye/collision/main"
+package "moonbit-community/collision/main"
 
 // Values
 pub fn start() -> Unit

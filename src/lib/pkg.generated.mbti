@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "peter-jerry-ye/collision/lib"
+package "moonbit-community/collision/lib"
 
 import {
   "moonbitlang/core/debug",

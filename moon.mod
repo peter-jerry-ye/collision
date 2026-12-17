@@ -1,8 +1,8 @@
-name = "peter-jerry-ye/collision"
+name = "moonbit-community/collision"
 
 version = "0.1.0"
 
-preferred_target = "wasm-gc"
+preferred_target = "wasm"
 
 supported_targets = "wasm+wasm-gc"
 

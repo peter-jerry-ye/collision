@@ -1,9 +1,9 @@
 // Generated file, DON'T EDIT IT
-package "peter-jerry-ye/collision/game"
+package "moonbit-community/collision/game"
 
 import {
+  "moonbit-community/collision/lib",
   "moonbitlang/core/debug",
-  "peter-jerry-ye/collision/lib",
 }
 
 // Values
@@ -20,9 +20,9 @@ pub(all) struct Tank {
   rect : @lib.Rect
 }
 pub fn Tank::new(UInt32, @lib.Point, team? : Int32, direction? : @lib.Direction) -> Self
-pub impl Eq for Tank
 pub impl @lib.Boxed for Tank
 pub impl @lib.Draw for Tank
+pub impl Eq for Tank
 
 // Type aliases
 
