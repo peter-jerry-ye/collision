@@ -1,6 +1,6 @@
 import {
-  "moonbit-community/collision/lib",
-  "moonbit-community/collision/game",
+  "moonbit-community/wasm4-quadtree-collision-demo/lib",
+  "moonbit-community/wasm4-quadtree-collision-demo/game",
   "moonbitlang/core/random",
 }
 
