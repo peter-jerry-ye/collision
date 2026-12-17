@@ -7,14 +7,15 @@ A MoonBit quadtree demo for [WASM-4](https://wasm4.org/). Watch 140 objects move
 From the repository root, with a current MoonBit toolchain (tested with `moonc v1.0.0-rc2`, December 2026):
 
 ```sh
-moon check --deny-warn
-moon test --deny-warn
+moon update
+moon check --target wasm,wasm-gc --deny-warn
+moon test --target wasm-gc --deny-warn
 moon test src/lib --target wasm --deny-warn
 ```
 
 The cartridge uses [moonbitlang/wasm4](https://mooncakes.io/docs/moonbitlang/wasm4) 0.3.0 from Mooncakes.
 
-The default `wasm-gc` tests run headlessly. They compare indexed searches with a linear scan, exercise split boundaries and deletion, check directional clearance, and check the moving objects for overlap across 30 frames.
+The default build target is `wasm` for WASM-4. Use `wasm-gc` to run the full suite headlessly, including the 30-frame simulation. The library tests also run on `wasm` and compare indexed searches with a linear scan, exercise split boundaries and deletion, and check directional clearance.
 
 ## Run the cartridge
 
@@ -22,11 +23,11 @@ Install Node.js and pnpm, then run:
 
 ```sh
 pnpm install --frozen-lockfile
-moon build --target wasm --release
+moon build --release
 pnpm exec w4 run _build/wasm/release/build/main/main.wasm
 ```
 
-Use `moon build --target wasm --release -w` in a second terminal to rebuild on edits. Use **wasm**, not the default headless target, for the console. The cartridge imports the console's memory and drawing functions directly; it is not a standalone WASI program.
+Use `moon build --release -w` in a second terminal to rebuild on edits. The cartridge imports the console's memory and drawing functions directly; it is not a standalone WASI program.
 
 ## How the index works
 

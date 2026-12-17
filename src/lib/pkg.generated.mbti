@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "peter-jerry-ye/collision/lib"
+package "moonbit-community/wasm4-quadtree-collision-demo/lib"
 
 import {
   "moonbitlang/core/debug",

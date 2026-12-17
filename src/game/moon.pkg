@@ -1,4 +1,4 @@
 import {
-  "peter-jerry-ye/collision/lib",
+  "moonbit-community/wasm4-quadtree-collision-demo/lib",
   "moonbitlang/wasm4",
 }
