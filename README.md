@@ -14,7 +14,7 @@ moon test src/lib --target wasm --deny-warn
 
 The cartridge uses [moonbitlang/wasm4](https://mooncakes.io/docs/moonbitlang/wasm4) 0.3.0 from Mooncakes.
 
-The default `wasm-gc` tests run headlessly. They compare indexed searches with a linear scan, exercise deletion and check directional clearance.
+The default `wasm-gc` tests run headlessly. They compare indexed searches with a linear scan, exercise split boundaries and deletion, check directional clearance, and check the moving objects for overlap across 30 frames.
 
 ## Run the cartridge
 
@@ -31,7 +31,7 @@ Use `moon build --target wasm --release -w` in a second terminal to rebuild on e
 ## How the index works
 
 - `src/lib` uses inclusive pixel coordinates. A rectangle from `(0, 0)` through `(8, 8)` spans nine pixels on each axis. Touching at one shared pixel counts as an intersection.
-- `QuadTree::new(bounds)` starts empty. `insert` and `delete` return new trees; retain the result. A split puts each entry into one child or keeps it at the parent if it crosses a dividing line.
+- `QuadTree::new(bounds)` starts empty. `insert` and `delete` return new trees; retain the result. A split puts each entry into one child or keeps it at the parent if it crosses a dividing line. A thin region remains a leaf.
 - `search(rect)` returns an immutable `moonbitlang/core/list` list of intersecting entries. Result order is unspecified. Use `.is_empty()` or `.iter()` rather than matching the legacy `Nil` constructor.
 - `ahead(direction, distance, object)` assumes non-overlapping entries and a nonnegative distance. It excludes the object itself and returns `(blocker, free_pixels)` pairs. Adjacent entries have zero clearance. Use the smallest clearance, capped by the screen edge and desired speed.
 - Delete an entry using its **old bounds** before inserting its moved version. The demo updates the index after every move so later queries see earlier moves in the same frame.

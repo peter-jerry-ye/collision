@@ -1,7 +1,7 @@
 ///|
 let rect : @lib.Rect = {
   top_left: { x: 0, y: 0, },
-  bottom_right: { x: 160, y: 160, },
+  bottom_right: { x: 159, y: 159, },
 }
 
 ///|
@@ -11,21 +11,17 @@ let tree : Ref[@lib.QuadTree[@game.Tank]] = Ref(@lib.QuadTree::new(rect))
 let array : Array[@game.Tank] = []
 
 ///|
-let random : @random.Rand = @random.Rand::pcg(1, 2)
-
-///|
-let id : Ref[UInt32] = Ref(0)
-
-///|
 const NUM = 140
 
 ///|
 #export_name("start")
 pub fn start() -> Unit {
-  for _ in 0..<NUM {
-    id.val += 1
+  let random = @random.Rand::pcg(1, 2)
+  tree.val = @lib.QuadTree::new(rect)
+  array.clear()
+  for i in 0..<NUM {
     for ;; {
-      let tank = @game.Tank::new(id.val, {
+      let tank = @game.Tank::new(i.reinterpret_as_uint() + 1, {
         x: random.int(limit=160 - @game.SIZE),
         y: random.int(limit=160 - @game.SIZE),
       })
@@ -46,9 +42,9 @@ fn step() -> Unit {
   for i, tank in array {
     let wall = match tank.direction {
       Up => tank.rect.top_left.y
-      Down => 160 - tank.rect.bottom_right.y - 1
+      Down => rect.bottom_right.y - tank.rect.bottom_right.y
       Left => tank.rect.top_left.x
-      Right => 160 - tank.rect.bottom_right.x - 1
+      Right => rect.bottom_right.x - tank.rect.bottom_right.x
     }
     let distance = tree.val
       .ahead(tank.direction, SPEED, tank)
